@@ -35,5 +35,5 @@ experimental MCP workload identity federation extension.
 - CI workflow quoting so the file parses.
 - Added `python-multipart`, which the token endpoint needs to read form data.
 
-[Unreleased]: https://github.com/identitydojo/wag-sample/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/identitydojo/wag-sample/releases/tag/v0.1.0
+[Unreleased]: https://github.com/identitydojo/wag-sample/compare/f62da97...main
+[0.1.0]: https://github.com/identitydojo/wag-sample/tree/f62da97
