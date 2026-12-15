@@ -80,6 +80,11 @@ It uses real libraries (PyJWT, `cryptography`) and follows the draft closely, bu
 state in memory, runs over plain HTTP and models agent-to-platform authentication with a
 lab-only bootstrap token. Don't deploy it. See [docs/spec-notes.md](docs/spec-notes.md#where-the-lab-differs-from-production).
 
+## Contributing and license
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are recorded in
+[CHANGELOG.md](CHANGELOG.md). Released under the [MIT License](LICENSE).
+
 ## Sources
 
 - [draft-carleton-workload-authz-grant](https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant) ([draft repo](https://github.com/pcarleton/draft-carleton-workload-authz-grant))
