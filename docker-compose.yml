@@ -1,0 +1,35 @@
+# Inside the compose network the services reach each other by name, so the
+# issuer identifiers are http://wip:8001/..., http://authz:8002 and http://mcp:8003/mcp.
+# Run the agent inside the network too:  docker compose run --rm agent
+x-env: &env
+  WIP_BASE_URL: http://wip:8001
+  WIP_TENANT: acme-prod
+  AS_ISSUER: http://authz:8002
+  AS_RESOURCES: http://mcp:8003/mcp
+  AS_ADMIN_TOKEN: admin-secret
+  MCP_RESOURCE: http://mcp:8003/mcp
+  AGENT_MCP_URL: http://mcp:8003/mcp
+  AGENT_WIP_URL: http://wip:8001
+
+services:
+  wip:
+    build: .
+    command: uvicorn wag_lab.wip.app:app --host 0.0.0.0 --port 8001
+    environment: *env
+    ports: ["8001:8001"]
+  authz:
+    build: .
+    command: uvicorn wag_lab.authz.app:app --host 0.0.0.0 --port 8002
+    environment: *env
+    ports: ["8002:8002"]
+  mcp:
+    build: .
+    command: uvicorn wag_lab.mcp_server.app:app --host 0.0.0.0 --port 8003
+    environment: *env
+    ports: ["8003:8003"]
+  agent:
+    build: .
+    entrypoint: ["python", "-m", "wag_lab.agent"]
+    environment: *env
+    profiles: ["tools"]
+    depends_on: [wip, authz, mcp]
