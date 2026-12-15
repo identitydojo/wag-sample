@@ -9,6 +9,14 @@ short-lived, traceable identity instead of a shared API key.
 > an RFC. Names and rules may change; see [docs/spec-notes.md](docs/spec-notes.md) for
 > exactly what this code implements.
 
+## Watch first (80 seconds)
+
+[![WAG explained: single sign-on for AI agents](docs/media/wag-explained.gif)](docs/media/wag-explained.mp4)
+
+The problem with shared API keys, the four parties, the grant exchange step by step, what's
+inside a WAG, and revoking one agent. [Full-quality MP4](docs/media/wag-explained.mp4) ·
+[how it was made](docs/media/source/render.py).
+
 ## What you'll build
 
 ```mermaid

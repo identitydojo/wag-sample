@@ -11,6 +11,8 @@ Internet-Draft and may change.
 
 ### Added
 - MIT license, this changelog and contributing guidelines.
+- 80-second animated explainer of WAG (`docs/media/wag-explained.mp4`, GIF preview in the README)
+  and the script that renders it (`docs/media/source/render.py`).
 
 ## [0.1.0] - 2026-12-15
 
