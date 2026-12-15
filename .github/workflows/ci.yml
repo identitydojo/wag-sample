@@ -20,6 +20,7 @@ jobs:
           done
       - run: scripts/register-wip.sh http://localhost:8002 http://wip:8001/issuers/acme-prod
       - run: docker compose run --rm agent --call list_tickets
-      - run: docker compose run --rm agent --bootstrap fixer-bootstrap --call close_ticket --args '{"id": 101}'
+      - run: |
+          docker compose run --rm agent --bootstrap fixer-bootstrap --call close_ticket --args '{"id": 101}'
       - if: failure()
         run: docker compose logs
